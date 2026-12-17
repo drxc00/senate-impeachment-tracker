@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Has the Senate voted to convict? · Impeachment watch</title>
-<meta name="description" content="A tiny, playful page tracking whether the Philippine Senate has voted to convict in the impeachment trial. For fun. Not news.">
+<title>Convicted · Philippine Senate impeachment trial</title>
+<meta name="description" content="Final result: Sara Duterte convicted on Article II, 15 guilty, 4 not guilty, 1 abstain. 14 votes needed.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0038A8">
 <style>
 :root{
   --blue:#0038A8;
   --red:#CE1126;
-  --yellow:#FCD116;
-  --ink:#121722;
-  --paper:#fbf8ef;
-  --muted:#5b6270;
-  --line:#ddd6c4;
+  --gold:#e0b000;
+  --ink:#111722;
+  --paper:#f8f6ef;
+  --card:#fffdf8;
+  --muted:#626978;
+  --line:#e3dccb;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;
   min-height:100vh;
@@ -28,372 +29,622 @@ body{
   background:var(--paper);
   color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  line-height:1.45;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
 }
 body::before{
   content:"";
   display:block;
-  height:8px;
-  background:linear-gradient(90deg,var(--blue) 0 33.33%,var(--red) 33.33% 66.66%,var(--yellow) 66.66% 100%);
+  height:6px;
+  background:linear-gradient(90deg,var(--blue) 0 33.33%,var(--red) 33.33% 66.66%,#fcd116 66.66% 100%);
 }
 main{
   width:100%;
-  max-width:44rem;
+  max-width:58rem;
   margin:0 auto;
-  padding:clamp(1.1rem,4vw,2rem) clamp(1rem,5vw,2rem) 1.5rem;
+  padding:clamp(1.6rem,5vw,2.7rem) clamp(1rem,5vw,2rem) 1.5rem;
   flex:1;
   display:flex;
   flex-direction:column;
   align-items:center;
+}
+.hero{
+  width:100%;
+  max-width:42rem;
   text-align:center;
 }
-.kicker{
+.eyebrow{
   margin:0;
-  font-size:.72rem;
+  font-size:.68rem;
+  font-weight:750;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.answer{
+  margin:.55rem 0 0;
+  font-size:clamp(2.6rem,12.5vw,6.25rem);
+  line-height:.92;
+  font-weight:900;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  color:var(--blue);
+}
+.hero[data-answer="NO"] .answer{
+  font-size:clamp(2rem,10.5vw,5rem);
+  color:var(--red);
+}
+.subject{
+  margin:.8rem 0 0;
+  font-size:clamp(.95rem,3.3vw,1.05rem);
+  font-weight:650;
+}
+.votes{
+  width:100%;
+  max-width:34rem;
+  margin:1.65rem auto 0;
+  padding:1rem 1.15rem .95rem;
+  border:1px solid var(--line);
+  border-radius:1rem;
+  background:var(--card);
+  box-shadow:0 1px 2px rgba(17,23,34,.04);
+  animation:rise .3s ease-out both;
+}
+.vstats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+.stat{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.12rem;
+}
+.stat + .stat::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:14%;
+  bottom:14%;
+  width:1px;
+  background:var(--line);
+}
+.stat strong{
+  font-size:clamp(1.8rem,7vw,2.35rem);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.stat span{
+  font-size:.65rem;
+  font-weight:750;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.stat.guilty strong{color:var(--blue)}
+.stat.notGuilty strong{color:var(--red)}
+.stat.abstain strong{color:#806300}
+.bar{
+  position:relative;
+  height:.65rem;
+  margin:1rem 0 .55rem;
+}
+.segs{
+  display:flex;
+  height:100%;
+  border-radius:999px;
+  overflow:hidden;
+  background:#ebe4d4;
+}
+.seg{
+  display:block;
+  width:0;
+  height:100%;
+  transition:width .75s cubic-bezier(.22,.7,.2,1);
+}
+.seg.guilty{background:var(--blue)}
+.seg.notGuilty{background:var(--red)}
+.seg.abstain{background:var(--gold)}
+.threshold{
+  position:absolute;
+  top:-.25rem;
+  bottom:-.25rem;
+  left:0;
+  width:2px;
+  border-radius:2px;
+  background:var(--ink);
+  opacity:0;
+  transition:left .75s cubic-bezier(.22,.7,.2,1),opacity .25s ease;
+}
+.need{
+  margin:0;
+  text-align:center;
+  font-size:.74rem;
+  color:var(--muted);
+}
+.need strong{
+  color:var(--ink);
+  font-weight:750;
+}
+.judgment{
+  width:100%;
+  max-width:40rem;
+  margin:1.55rem auto 0;
+  text-align:left;
+  animation:rise .3s ease-out both;
+}
+.judgment h2{
+  margin:0 0 .45rem;
+  font-size:.66rem;
   font-weight:800;
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--muted);
 }
-h1{
-  margin:.55rem 0 0;
-  font-size:clamp(1.15rem,4.6vw,1.6rem);
-  line-height:1.2;
-  font-weight:750;
-  text-wrap:balance;
-}
-.stage{
-  width:100%;
-  padding:clamp(1rem,4vw,1.8rem) 0 .9rem;
-}
-.abangan{
-  display:inline-block;
-  margin:0 0 .55rem;
-  padding:.22rem .7rem;
-  border:2px solid var(--ink);
-  border-radius:999px;
-  background:var(--yellow);
-  color:var(--ink);
-  font-size:clamp(.72rem,2.6vw,.9rem);
-  font-weight:900;
-  letter-spacing:.18em;
-}
-.answer{
+.judgment blockquote{
   margin:0;
-  font-size:clamp(3.2rem,20vw,9.5rem);
-  line-height:.92;
-  font-weight:900;
-  letter-spacing:-.04em;
+  padding:.05rem 0 .05rem 1rem;
+  border-left:3px solid var(--blue);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1rem,3.4vw,1.1rem);
+  line-height:1.5;
+}
+.penalty{
+  margin:.65rem 0 0;
+  font-size:.85rem;
+  line-height:1.5;
+}
+.penalty span:first-child{
+  margin-right:.4rem;
+  font-weight:750;
+  color:var(--muted);
+}
+.attr{
+  margin:.4rem 0 0;
+  font-size:.7rem;
+  color:var(--muted);
+}
+.roll{
+  width:100%;
+  max-width:54rem;
+  margin:1.65rem auto 0;
+  animation:rise .3s ease-out both;
+}
+.rollhead{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.25rem .75rem;
+  margin:0 0 .55rem;
+}
+.roll h2{
+  margin:0;
+  font-size:.95rem;
+  font-weight:750;
+  letter-spacing:-.01em;
+}
+.hint{
+  font-size:.69rem;
+  color:var(--muted);
+}
+.roll ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.4rem;
+}
+.roll li{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.42rem .6rem .42rem .48rem;
+  border:1px solid var(--line);
+  border-radius:.7rem;
+  background:var(--card);
+  font-size:.85rem;
+  transition:background-color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.roll li img{
+  width:2.3rem;
+  height:2.3rem;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:top;
+  background:#ece5d5;
+  flex:none;
+}
+.roll .nm{
+  flex:1;
+  min-width:0;
+  font-weight:600;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.roll .v,
+.tlm .v{
+  padding:.2rem .5rem;
+  border-radius:999px;
+  font-size:.63rem;
+  font-weight:750;
+  letter-spacing:.06em;
+  line-height:1.2;
   text-transform:uppercase;
   white-space:nowrap;
 }
-.stage[data-answer="YES"] .answer{color:var(--blue)}
-.stage[data-answer="NO"] .answer{color:var(--red)}
-.stage[data-answer="NOT_YET"] .answer{font-size:clamp(2.7rem,16vw,8rem);color:var(--ink);text-shadow:4px 4px 0 var(--yellow)}
-.headline{
-  margin:1rem auto 0;
-  max-width:30rem;
-  font-size:clamp(1.05rem,4vw,1.35rem);
-  font-weight:650;
-  text-wrap:balance;
-}
-.status{
-  margin:.4rem auto 0;
-  max-width:34rem;
-  font-size:.95rem;
-  color:var(--muted);
-  text-wrap:pretty;
-}
-.votes{
-  width:100%;
-  max-width:30rem;
-  margin:1.25rem auto 0;
-  padding:.85rem .95rem;
-  border:1px solid var(--line);
-  border-radius:.8rem;
-  background:#fffdf7;
-  text-align:left;
-}
-.vhead{
-  display:flex;
-  justify-content:space-between;
-  gap:.6rem;
-  font-size:.9rem;
-  font-weight:700;
-}
-.vhead span:last-child{color:var(--muted);font-weight:600}
-.bar{
-  height:.85rem;
-  margin:.55rem 0 .45rem;
-  border-radius:999px;
-  background:#eee7d6;
-  overflow:hidden;
-}
-.bar > span{
-  display:block;
-  width:0;
-  height:100%;
-  border-radius:999px;
-  background:linear-gradient(90deg,var(--blue),#1f63d6);
-  transition:width .4s ease;
-}
-.vfoot{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  gap:.35rem .9rem;
-  font-size:.8rem;
-  color:var(--muted);
-}
-.roll{width:100%;max-width:30rem;margin:1rem auto 0;text-align:left}
-.roll h2{margin:0 0 .5rem;font-size:.9rem;font-weight:700}
-.roll ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.35rem}
-.roll li{display:flex;align-items:center;gap:.55rem;padding:.35rem .55rem;border:1px solid var(--line);border-radius:.5rem;background:#fffdf7;font-size:.85rem}
-.roll li img,.stand img{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;object-position:top;background:#eee7d6;flex:none}
-.roll .nm{flex:1;min-width:0}
-.tlbtn{margin-left:.45rem;padding:.08rem .45rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);font:inherit;font-size:.66rem;font-weight:800;letter-spacing:.05em;cursor:pointer;vertical-align:middle}
-.tlbtn:hover{background:#ffe04d}
-dialog.tlm{width:min(26rem,calc(100vw - 2rem));padding:0;border:2px solid var(--ink);border-radius:1rem;background:var(--paper);color:var(--ink)}
-dialog.tlm::backdrop{background:rgba(18,23,34,.55)}
-.tlm .in{padding:1.1rem 1.1rem 1rem;text-align:center}
-.tlm img{width:6rem;height:6rem;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--ink);background:#eee7d6}
-.tlm h3{margin:.55rem 0 .2rem;font-size:1.2rem}
-.tlm .v{display:inline-block;margin:0 0 .7rem;padding:.1rem .55rem;border-radius:999px;background:#fff;border:1px solid var(--line)}
-.tlm .vc{display:block;margin:-.35rem 0 .7rem;font-size:.75rem;color:var(--muted)}
-.tlm .vc.ok{color:#1d7a35;font-weight:700}
-.tlm p.t{margin:0;text-align:left;font-size:.95rem;line-height:1.45}
-.tlm .w{display:inline-block;margin-top:.8rem;color:var(--blue);font-weight:700}
-.tlm small{display:block;margin-top:.7rem;font-size:.7rem;color:var(--muted)}
-.tlm .x{position:absolute;top:.4rem;right:.5rem;border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
-.roll .disc{margin:.5rem 0 0;font-size:.72rem;color:var(--muted)}
-.roll li.pending img{filter:grayscale(1);opacity:.7}
-.roll li.now{border:2px solid var(--yellow);box-shadow:0 0 0 2px var(--ink) inset}
-.livenow{width:100%;max-width:30rem;margin:.6rem auto 0;font-size:.85rem;text-align:left;color:var(--ink)}
-.livenow small{color:var(--muted);font-size:.7rem}
-.livenow .dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.stand{display:flex;align-items:center;gap:.75rem;width:100%;max-width:30rem;margin:1rem auto 0;padding:.7rem .9rem;border:2px solid var(--ink);border-radius:.8rem;background:var(--yellow);text-align:left}
-.stand img{width:3.6rem;height:3.6rem;border:2px solid var(--ink)}
-.stand small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.stand strong{display:block;font-size:1.15rem}
-.stand em{display:block;font-size:.72rem;font-style:normal;color:#4a3f00}
-.roll .v{font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.roll .v.guilty{color:var(--blue)}
-.roll .v.notGuilty{color:var(--red)}
-.roll .v.abstain{color:#8a6d00}
-.roll .v.pending{color:var(--muted);font-weight:600}
-.roll .nm{flex:1;min-width:0;color:var(--ink);line-height:1.25}
+.roll .v.guilty,
+.tlm .v.guilty{color:#0b3fa8;background:#e9efff}
+.roll .v.notGuilty,
+.tlm .v.notGuilty{color:#b30f26;background:#fdecef}
+.roll .v.abstain,
+.tlm .v.abstain{color:#7a5e00;background:#fff5cc}
 .roll li.has-tl{cursor:pointer}
-.roll li.has-tl:hover{background:#fff6cc}
-.roll li.has-tl::after{content:"\203A";font-size:1.3rem;font-weight:800;line-height:1;color:var(--ink);margin-left:.1rem}
-.meta{
-  margin:1.15rem 0 0;
-  font-size:.82rem;
+.roll li.has-tl .chev{
+  margin-left:-.15rem;
+  font-size:1.15rem;
+  line-height:1;
   color:var(--muted);
+  transition:transform .16s ease,color .16s ease;
 }
-.source{
-  margin:.35rem 0 0;
-  font-size:.9rem;
-  overflow-wrap:anywhere;
+@media (hover:hover){
+  .roll li.has-tl:hover{
+    background:#fff;
+    border-color:#c9c0ab;
+    transform:translateY(-1px);
+  }
+  .roll li.has-tl:hover .chev{
+    transform:translateX(2px);
+    color:var(--ink);
+  }
+  .tlm .w:hover{background:#002f8f}
+  .tlm .x:hover{background:rgba(17,23,34,.07);color:var(--ink)}
+  footer a:hover{color:#002a80;text-decoration-color:currentColor}
 }
-.source a{
-  color:var(--blue);
-  font-weight:650;
-  text-underline-offset:2px;
-}
+.roll li:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .note{
-  min-height:1.2em;
-  margin:.45rem 0 0;
+  margin:.8rem 0 0;
   font-size:.78rem;
   color:var(--red);
+  text-align:center;
 }
 footer{
-  padding:.9rem 1rem 1.2rem;
+  width:100%;
   border-top:1px solid var(--line);
+  padding:1rem 1.1rem 1.3rem;
   text-align:center;
-  font-size:.78rem;
+  font-size:.73rem;
+  line-height:1.7;
   color:var(--muted);
 }
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+footer p{margin:0;max-width:44rem;margin-inline:auto}
+footer a{
+  color:var(--blue);
+  font-weight:650;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-decoration-thickness:1px;
+  text-decoration-color:rgba(0,56,168,.35);
+  transition:color .15s ease,text-decoration-color .15s ease;
+}
+.sep{margin:0 .35rem;opacity:.5}
+dialog.tlm{
+  width:min(25rem,calc(100vw - 2rem));
+  max-height:calc(100dvh - 2rem);
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:1.15rem;
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:0 18px 50px rgba(17,23,34,.24);
+  overflow:auto;
+}
+dialog.tlm::backdrop{
+  background:rgba(17,23,34,.48);
+  backdrop-filter:blur(3px);
+}
+dialog.tlm[open]{animation:pop .2s cubic-bezier(.2,.8,.2,1)}
+dialog.tlm[open]::backdrop{animation:fade .2s ease-out}
+.tlm .in{
+  padding:1.35rem 1.2rem 1.15rem;
+  text-align:center;
+}
+.tlm img{
+  width:5rem;
+  height:5rem;
+  border:2px solid var(--line);
+  border-radius:50%;
+  object-fit:cover;
+  object-position:top;
+  background:#ece5d5;
+}
+.tlm h3{
+  margin:.65rem 0 .35rem;
+  font-size:1.15rem;
+  line-height:1.25;
+  letter-spacing:-.01em;
+}
+.tlm .v{
+  display:inline-block;
+  margin:0 0 .8rem;
+}
+.tlm .t{
+  margin:0;
+  text-align:left;
+  font-size:.92rem;
+  line-height:1.55;
+}
+.tlm .w{
+  display:inline-block;
+  max-width:100%;
+  margin-top:.95rem;
+  padding:.42rem .8rem;
+  border-radius:999px;
+  background:var(--blue);
+  color:#fff;
+  font-size:.76rem;
+  font-weight:700;
+  line-height:1.35;
+  text-decoration:none;
+  transition:background-color .15s ease,transform .15s ease;
+}
+.tlm .w:active{transform:translateY(1px)}
+.tlm small{
+  display:block;
+  margin-top:.85rem;
+  font-size:.68rem;
+  line-height:1.5;
+  color:var(--muted);
+}
+.tlm .x{
+  position:absolute;
+  top:.55rem;
+  right:.55rem;
+  width:2rem;
+  height:2rem;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  font-size:1.35rem;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color .15s ease,color .15s ease;
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+@keyframes rise{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+@keyframes pop{
+  from{opacity:0;transform:translateY(8px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+@media (max-width:360px){
+  .rollhead{gap:.15rem .5rem}
+  .roll h2{font-size:.9rem}
+  .hint{font-size:.65rem}
+}
+@media (min-width:680px){
+  .roll ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .6rem}
+}
 @media (prefers-reduced-motion:reduce){
-  .bar > span{transition:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
 }
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">Impeachment watch · Philippines</p>
-  <h1>Has the Philippine Senate voted to convict?</h1>
-  <section class="stage" id="stage" data-answer="NOT_YET">
-    <p class="abangan" id="abangan">ABANGAN</p>
-    <p class="answer" id="answer" aria-live="polite">NOT YET</p>
-    <p class="headline" id="headline">The Senate is still voting.</p>
-  </section>
-  <p class="status" id="status">The Senate impeachment trial is ongoing; no verdict has been reached.</p>
-  <section class="votes" id="votes" aria-label="Vote count toward conviction" hidden>
-    <div class="vhead">
-      <span>Guilty votes</span>
-      <span id="tally">—</span>
+  <header class="hero" id="hero" data-answer="YES">
+    <p class="eyebrow">Philippine Senate impeachment trial</p>
+    <h1 class="answer" id="answer">Convicted</h1>
+    <p class="subject" id="subject">Sara Duterte · Article II</p>
+  </header>
+
+  <section class="votes" id="votes" aria-label="Final vote count" hidden>
+    <div class="vstats">
+      <div class="stat guilty"><strong id="statGuilty">15</strong><span>Guilty</span></div>
+      <div class="stat notGuilty"><strong id="statNotGuilty">4</strong><span>Not guilty</span></div>
+      <div class="stat abstain"><strong id="statAbstain">1</strong><span>Abstain</span></div>
     </div>
-    <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-label="Guilty votes toward the conviction threshold">
-      <span id="fill"></span>
+    <div class="bar" aria-hidden="true">
+      <div class="segs">
+        <span class="seg guilty" id="barGuilty"></span>
+        <span class="seg notGuilty" id="barNotGuilty"></span>
+        <span class="seg abstain" id="barAbstain"></span>
+      </div>
+      <i class="threshold" id="threshold"></i>
     </div>
-    <div class="vfoot">
-      <span id="notGuiltyWrap" hidden>Not guilty: <strong id="notGuilty">—</strong></span>
-      <span id="threshold">Needed to convict: —</span>
+    <p class="need"><strong id="statNeeded">14</strong> of <span id="statTotal">20</span> needed to convict</p>
+  </section>
+
+  <section class="judgment" id="judgment" aria-label="Judgment" hidden>
+    <h2>Judgment</h2>
+    <blockquote id="judgmentText"></blockquote>
+    <p class="penalty" id="penaltyRow" hidden><span>Penalty</span><span id="penalty"></span></p>
+    <p class="attr" id="judgmentAttr" hidden></p>
+  </section>
+
+  <section class="roll" id="roll" aria-label="How each senator voted" hidden>
+    <div class="rollhead">
+      <h2>How each senator voted</h2>
+      <span class="hint" id="tldrHint" hidden>Tap for TL;DR</span>
     </div>
-  </section>
-  <section class="stand" id="stand" aria-live="polite" hidden>
-    <img id="standImg" alt="">
-    <div><small id="standLbl">Up to vote now</small><strong id="standName"></strong><em id="standWhy">Next in Rappler's roll-call list. Our best guess.</em></div>
-  </section>
-  <p class="livenow" id="liveNow" hidden><span class="dot"></span> <b>Live from the floor:</b> <span id="liveText"></span> <small>(auto-transcribed from the Senate livestream, may be off)</small></p>
-  <section class="roll" id="roll" aria-label="How each senator-judge voted" hidden>
-    <h2>How each senator-judge voted</h2>
     <ul id="rollList"></ul>
-    <p class="disc" id="tldrNote" hidden>Tap a senator with TL;DR for a quick summary of why they voted that way.</p>
   </section>
-  <p class="meta">Last checked: <time id="lastChecked" datetime="2026-12-17T14:09:25+08:00">17 Dec 2026, 2:09 PM PH time</time></p>
-  <p class="source">Source: <a id="source" href="https://legacy.senate.gov.ph/" target="_blank" rel="noopener noreferrer">Senate of the Philippines</a></p>
-  <p class="note" id="note" role="status" aria-live="polite"></p>
+
+  <p class="note" id="note" role="status"></p>
 </main>
+
 <dialog class="tlm" id="tlm" aria-labelledby="tlmName">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <div class="in">
     <img id="tlmImg" alt="">
     <h3 id="tlmName"></h3>
     <span class="v" id="tlmVote"></span>
-    <span class="vc" id="tlmCheck" hidden></span>
     <p class="t" id="tlmText"></p>
-    <a class="w" id="tlmWatch" target="_blank" rel="noopener noreferrer">▶ Watch their explanation</a>
-    <small>AI summary of the senator's explanation video, made from YouTube auto-captions. It may miss nuance; watch the video for their own words.</small>
+    <a class="w" id="tlmWatch" target="_blank" rel="noopener noreferrer"></a>
+    <small>Automatic summary from the video transcript; it may miss nuance. Watch the video for their own words.</small>
   </div>
 </dialog>
-<footer>For fun. Not news. Check the source link for the real thing.<br>Senator photos: Wikimedia Commons (public domain / CC0).</footer>
+
+<footer>
+  <p>Final as of <time datetime="2026-12-17">December 17, 2026</time><span class="sep">·</span>Votes per <a id="source" href="https://www.rappler.com/philippines/how-senator-judges-voted-sara-duterte-impeachment-trial/" target="_blank" rel="noopener noreferrer">Rappler's tracker</a>; see the official Senate record.</p>
+  <p>Senator photos: Wikimedia Commons (public domain / CC0).</p>
+</footer>
+
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var stage = $("stage"), answerEl = $("answer"), abangan = $("abangan"),
-      headline = $("headline"), statusEl = $("status"), votes = $("votes"),
-      tally = $("tally"), fill = $("fill"), bar = $("bar"), notGuiltyWrap = $("notGuiltyWrap"),
-      notGuilty = $("notGuilty"), threshold = $("threshold"), lastChecked = $("lastChecked"),
-      source = $("source"), note = $("note");
+  var dlg = $("tlm"), hero = $("hero"), answerEl = $("answer"), subjectEl = $("subject"),
+      votes = $("votes"), roll = $("roll"), rollList = $("rollList"), source = $("source"),
+      note = $("note");
+  var TLDR = {};
+  var LABEL = { guilty: "Guilty", notGuilty: "Not guilty", abstain: "Abstain" };
 
-  function isNum(n) { return typeof n === "number" && isFinite(n); }
   function put(el, text) { if (el.textContent !== text) el.textContent = text; }
 
-  function phTime(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return "unknown";
-    try {
-      return new Intl.DateTimeFormat("en-PH", {
-        timeZone: "Asia/Manila", day: "numeric", month: "short", year: "numeric",
-        hour: "numeric", minute: "2-digit", hour12: true
-      }).format(d) + " PH time";
-    } catch (e) {
-      var pht = new Date(d.getTime() + 8 * 3600000);
-      return pht.toISOString().slice(0, 16).replace("T", " ") + " PH time";
+  function openTl(p, k, tx) {
+    var im = $("tlmImg");
+    if (/^img\/[a-z-]+\.(jpg|png)$/.test(p.photo || "")) {
+      im.src = p.photo;
+      im.hidden = false;
+    } else {
+      im.hidden = true;
     }
+    put($("tlmName"), p.name);
+    var v = $("tlmVote");
+    put(v, LABEL[k] || "");
+    v.className = "v " + k;
+    put($("tlmText"), tx.tldr);
+    var w = $("tlmWatch");
+    if (typeof tx.video === "string" && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(tx.video)) {
+      w.href = tx.video;
+      var label = "▶ Watch on YouTube";
+      if (typeof tx.channel === "string" && tx.channel.trim()) label += " · " + tx.channel.trim();
+      put(w, label);
+      w.hidden = false;
+    } else {
+      w.hidden = true;
+    }
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
   function render(d) {
     if (!d || typeof d !== "object") return;
 
-    var ans = d.answer === "YES" ? "YES" : d.answer === "NO" ? "NO" : "NOT_YET";
-    stage.setAttribute("data-answer", ans);
-    put(answerEl, ans === "NOT_YET" ? "NOT YET" : ans);
-    abangan.hidden = ans !== "NOT_YET";
-    document.title = (ans === "NOT_YET" ? "Not yet" : ans) + " · Senate impeachment watch";
+    var ans = d.answer === "NO" ? "NO" : "YES";
+    hero.setAttribute("data-answer", ans);
+    put(answerEl, ans === "NO" ? "Not guilty" : "Convicted");
+    document.title = (ans === "NO" ? "Not guilty" : "Convicted") + " · Philippine Senate impeachment trial";
+    if (typeof d.subject === "string" && d.subject.trim()) put(subjectEl, d.subject.trim());
 
-    if (typeof d.headline === "string" && d.headline.trim()) put(headline, d.headline.trim());
-    if (typeof d.status === "string" && d.status.trim()) put(statusEl, d.status.trim());
-
-    var v = d.votes;
-    if (v && isNum(v.guilty) && isNum(v.needed) && v.needed > 0) {
-      var pct = Math.max(0, Math.min(100, (v.guilty / v.needed) * 100));
+    var v = d.votes, abstain = 0;
+    if (Array.isArray(d.senators)) {
+      d.senators.forEach(function (p) { if (p && p.vote === "abstain") abstain += 1; });
+    }
+    if (v && Number.isFinite(v.guilty) && Number.isFinite(v.notGuilty) && Number.isFinite(v.needed) && v.needed > 0) {
+      var ab = Number.isFinite(v.abstain) ? v.abstain : abstain;
+      var total = v.guilty + v.notGuilty + ab;
+      if (total <= 0) total = v.guilty + v.notGuilty || 1;
       votes.hidden = false;
-      put(tally, v.guilty + " of " + v.needed + " needed");
-      fill.style.width = pct + "%";
-      bar.setAttribute("aria-valuemax", String(v.needed));
-      bar.setAttribute("aria-valuenow", String(v.guilty));
-      bar.setAttribute("aria-valuetext", v.guilty + " guilty votes, " + v.needed + " needed to convict");
-      put(threshold, "Needed to convict: " + v.needed);
-      if (isNum(v.notGuilty)) {
-        notGuiltyWrap.hidden = false;
-        put(notGuilty, String(v.notGuilty));
-      } else {
-        notGuiltyWrap.hidden = true;
-      }
+      put($("statGuilty"), String(v.guilty));
+      put($("statNotGuilty"), String(v.notGuilty));
+      put($("statAbstain"), String(ab));
+      put($("statNeeded"), String(v.needed));
+      put($("statTotal"), String(total));
+      requestAnimationFrame(function () {
+        $("barGuilty").style.width = (v.guilty / total) * 100 + "%";
+        $("barNotGuilty").style.width = (v.notGuilty / total) * 100 + "%";
+        $("barAbstain").style.width = (ab / total) * 100 + "%";
+        var th = $("threshold");
+        th.style.left = Math.max(0, Math.min(100, (v.needed / total) * 100)) + "%";
+        th.style.opacity = "1";
+      });
     } else {
       votes.hidden = true;
     }
 
-    var roll = $("roll"), rollList = $("rollList");
-    var LABEL = { guilty: "Guilty", notGuilty: "Not guilty", abstain: "Abstain", pending: "Yet to vote" };
+    if (typeof d.officialJudgment === "string" && d.officialJudgment.trim()) {
+      put($("judgmentText"), d.officialJudgment.trim());
+      var pen = typeof d.penalty === "string" ? d.penalty.trim() : "";
+      put($("penalty"), pen);
+      $("penaltyRow").hidden = !pen;
+      var attr = typeof d.judgmentAttribution === "string" ? d.judgmentAttribution.trim() : "";
+      put($("judgmentAttr"), attr);
+      $("judgmentAttr").hidden = !attr;
+      $("judgment").hidden = false;
+    } else {
+      $("judgment").hidden = true;
+    }
+
     if (Array.isArray(d.senators) && d.senators.length) {
       var frag = document.createDocumentFragment(), anyTl = false;
       d.senators.forEach(function (p) {
-        if (!p || typeof p.name !== "string") return;
-        var k = LABEL.hasOwnProperty(p.vote) ? p.vote : "pending";
+        if (!p || typeof p.name !== "string" || !Object.prototype.hasOwnProperty.call(LABEL, p.vote)) return;
+        var k = p.vote;
         var li = document.createElement("li");
-        li.className = k + (p.name === (liveSpk(d) || d.onStand) ? " now" : "");
-        var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.name;
+        li.className = k;
         var tx = TLDR[p.name];
         if (tx && typeof tx.tldr === "string" && tx.tldr) {
-          var b = document.createElement("button"); b.type = "button"; b.className = "tlbtn";
-          b.textContent = "TL;DR \u203A"; b.setAttribute("aria-label", "Why " + p.name + " voted " + LABEL[k]);
-          (function (person, kk, info) { b.addEventListener("click", function (e) { e.stopPropagation(); openTl(person, kk, info); }); li.addEventListener("click", function () { openTl(person, kk, info); }); })(p, k, tx);
           li.classList.add("has-tl");
-          nm.appendChild(b); anyTl = true;
+          li.setAttribute("role", "button");
+          li.setAttribute("tabindex", "0");
+          li.setAttribute("aria-label", "Why " + p.name + " voted " + LABEL[k]);
+          li.addEventListener("click", function () { openTl(p, k, tx); });
+          li.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openTl(p, k, tx);
+            }
+          });
+          anyTl = true;
         }
         if (typeof p.photo === "string" && /^img\/[a-z-]+\.(jpg|png)$/.test(p.photo)) {
-          var im = document.createElement("img"); im.src = p.photo; im.alt = ""; im.loading = "lazy";
-          im.width = 38; im.height = 38; li.appendChild(im);
+          var im = document.createElement("img");
+          im.src = p.photo;
+          im.alt = "";
+          im.loading = "lazy";
+          im.width = 37;
+          im.height = 37;
+          li.append(im);
         }
-        var vt = document.createElement("span"); vt.className = "v " + k; vt.textContent = LABEL[k];
-        li.appendChild(nm); li.appendChild(vt); frag.appendChild(li);
+        var nm = document.createElement("span");
+        nm.className = "nm";
+        nm.textContent = p.name;
+        var vt = document.createElement("span");
+        vt.className = "v " + k;
+        vt.textContent = LABEL[k];
+        li.append(nm, vt);
+        if (li.classList.contains("has-tl")) {
+          var chev = document.createElement("span");
+          chev.className = "chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "\u203A";
+          li.append(chev);
+        }
+        frag.append(li);
       });
       rollList.replaceChildren(frag);
-      $("tldrNote").hidden = !anyTl;
+      $("tldrHint").hidden = !anyTl;
       roll.hidden = false;
-      var st = null, liveFresh = LIVE && LIVE.updated && (Date.now() - new Date(LIVE.updated).getTime() < 5 * 60000);
-      var who = liveSpk(d) || d.onStand;
-      d.senators.forEach(function (p) { if (p && p.name === who) st = p; });
-      var nextTxt = (typeof d.nextUp === "string" && d.nextUp && d.nextUp !== who) ? " Next up: " + d.nextUp + "." : "";
-      if (liveSpk(d) && st) {
-        put($("standLbl"), "On the floor now"); put($("standWhy"), "Heard on the Senate livestream (auto-transcribed)." + nextTxt);
-      } else if (st && st.vote !== "pending") {
-        put($("standLbl"), "On the floor now"); put($("standWhy"), "Just voted " + (LABEL[st.vote] || "") + " and is likely still explaining." + nextTxt + " Our best guess from the roll-call order.");
-      } else {
-        put($("standLbl"), "On the floor now"); put($("standWhy"), "Called next in the roll call; vote not recorded yet. Our best guess.");
-      }
-      if (liveFresh && typeof LIVE.now === "string" && LIVE.now && d.answer === "NOT_YET") { put($("liveText"), LIVE.now); $("liveNow").hidden = false; } else { $("liveNow").hidden = true; }
-      if (st) {
-        put($("standName"), st.name);
-        var hv = LIVE && LIVE.heard;
-        if (hv && hv.name === st.name && st.vote === "pending" && LABEL.hasOwnProperty(hv.vote) && d.answer === "NOT_YET") {
-          put($("standWhy"), "Heard live: votes " + LABEL[hv.vote] + ". Waiting for Rappler to confirm before it counts.");
-        }
-        var si = $("standImg");
-        if (/^img\/[a-z-]+\.(jpg|png)$/.test(st.photo || "")) { if (si.getAttribute("src") !== st.photo) si.src = st.photo; si.hidden = false; } else { si.hidden = true; }
-        $("stand").hidden = false;
-      } else { $("stand").hidden = true; }
     } else {
       roll.hidden = true;
     }
 
-    if (typeof d.lastChecked === "string" && d.lastChecked) {
-      put(lastChecked, phTime(d.lastChecked));
-      lastChecked.setAttribute("datetime", d.lastChecked);
-    } else {
-      put(lastChecked, "unknown");
-    }
-
     var s = d.source || {};
-    var label = (typeof s.label === "string" && s.label.trim()) ? s.label.trim() : "Source";
+    put(source, (typeof s.label === "string" && s.label.trim()) ? s.label.trim() : "Rappler's tracker");
     var url = (typeof s.url === "string" && /^https?:\/\//i.test(s.url)) ? s.url : "";
-    put(source, label);
     if (url) {
       source.href = url;
       source.target = "_blank";
@@ -405,51 +656,24 @@ footer{
     }
   }
 
-  var TLDR = {}, lastData = null, LIVE = {};
-  var dlg = $("tlm");
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  function liveSpk(d) {
-    var c = Array.isArray(d.candidates) ? d.candidates : [];
-    var fresh = LIVE && LIVE.updated && (Date.now() - new Date(LIVE.updated).getTime() < 3 * 60000);
-    return (d.answer === "NOT_YET" && fresh && LIVE.speaker && c.indexOf(LIVE.speaker) >= 0) ? LIVE.speaker : "";
-  }
-  function openTl(p, k, tx) {
-    var LBL = { guilty: "Guilty", notGuilty: "Not guilty", abstain: "Abstain", pending: "Yet to vote" };
-    var im = $("tlmImg");
-    if (/^img\/[a-z-]+\.(jpg|png)$/.test(p.photo || "")) { im.src = p.photo; im.hidden = false; } else { im.hidden = true; }
-    put($("tlmName"), p.name);
-    var v = $("tlmVote"); put(v, LBL[k] || ""); v.className = "v " + k;
-    var vc = $("tlmCheck");
-    vc.hidden = true;
-    put($("tlmText"), tx.tldr);
-    var w = $("tlmWatch");
-    if (typeof tx.video === "string" && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(tx.video)) {
-      w.href = tx.video; w.textContent = "▶ Watch their explanation" + (typeof tx.channel === "string" ? " (" + tx.channel + ")" : ""); w.hidden = false;
-    } else { w.hidden = true; }
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-  }
-  function tickTldr() {
-    fetch("tldr.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { if (j && j.senators && typeof j.senators === "object") { TLDR = j.senators; if (lastData) render(lastData); } })
-      .catch(function () {});
-  }
-  function tick() {
-    tickTldr();
-    fetch("live.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { if (j && typeof j === "object") { LIVE = j; if (lastData) render(lastData); } })
-      .catch(function () {});
-    fetch("data.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { lastData = d; render(d); put(note, ""); })
-      .catch(function () { put(note, "Could not refresh right now. Showing the last known answer."); });
-  }
 
-  // Show the built-in fallback in Philippine time until the first fetch lands.
-  put(lastChecked, phTime(lastChecked.getAttribute("datetime")));
-  tick();
-  setInterval(tick, 20000);
+  Promise.all([
+    fetch("data.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }),
+    fetch("tldr.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).catch(function () { return { senators: {} }; })
+  ]).then(function (res) {
+    TLDR = (res[1] && res[1].senators && typeof res[1].senators === "object") ? res[1].senators : {};
+    render(res[0]);
+    put(note, "");
+  }).catch(function () {
+    put(note, "Could not load the result data. See the source link below.");
+  });
 })();
 </script>
 </body>

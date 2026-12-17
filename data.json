@@ -1,121 +1,119 @@
 {
-  "answer": "YES",
-  "headline": "The tracker's count has reached the 14 votes needed to convict.",
-  "status": "Conviction threshold reached by the tracker's count (15 of 14 needed). Wait for the official pronouncement.",
-  "votes": {
-    "guilty": 15,
-    "notGuilty": 4,
-    "needed": 14
+ "answer": "YES",
+ "subject": "Sara Duterte · Article II",
+ "officialJudgment": "“Now, therefore, be it adjudged that Sara Zimmerman Duterte be and is hereby convicted of the charge against her in Article II of the Articles of Impeachment.”",
+ "penalty": "Removal from office and disqualification to hold any office under the Republic of the Philippines.",
+ "judgmentAttribution": "Clerk of Court · December 17, 2026 · PNA",
+ "votes": {
+  "guilty": 15,
+  "notGuilty": 4,
+  "needed": 14
+ },
+ "senators": [
+  {
+   "name": "Bam Aquino",
+   "vote": "guilty",
+   "photo": "img/bam-aquino.png"
   },
-  "senators": [
-    {
-      "name": "Bam Aquino",
-      "vote": "guilty",
-      "photo": "img/bam-aquino.png"
-    },
-    {
-      "name": "Alan Peter Cayetano",
-      "vote": "abstain",
-      "photo": "img/alan-peter-cayetano.jpg"
-    },
-    {
-      "name": "Pia Cayetano",
-      "vote": "guilty",
-      "photo": "img/pia-cayetano.jpg"
-    },
-    {
-      "name": "JV Ejercito",
-      "vote": "guilty",
-      "photo": "img/jv-ejercito.jpg"
-    },
-    {
-      "name": "Chiz Escudero",
-      "vote": "guilty",
-      "photo": "img/chiz-escudero.jpg"
-    },
-    {
-      "name": "Bong Go",
-      "vote": "notGuilty",
-      "photo": "img/bong-go.png"
-    },
-    {
-      "name": "Risa Hontiveros",
-      "vote": "guilty",
-      "photo": "img/risa-hontiveros.png"
-    },
-    {
-      "name": "Panfilo Lacson",
-      "vote": "guilty",
-      "photo": "img/panfilo-lacson.png"
-    },
-    {
-      "name": "Lito Lapid",
-      "vote": "guilty",
-      "photo": "img/lito-lapid.png"
-    },
-    {
-      "name": "Imee Marcos",
-      "vote": "notGuilty",
-      "photo": "img/imee-marcos.png"
-    },
-    {
-      "name": "Robin Padilla",
-      "vote": "notGuilty",
-      "photo": "img/robin-padilla.jpg"
-    },
-    {
-      "name": "Kiko Pangilinan",
-      "vote": "guilty",
-      "photo": "img/kiko-pangilinan.jpg"
-    },
-    {
-      "name": "Tito Sotto",
-      "vote": "guilty",
-      "photo": "img/tito-sotto.jpg"
-    },
-    {
-      "name": "Erwin Tulfo",
-      "vote": "guilty",
-      "photo": "img/erwin-tulfo.jpg"
-    },
-    {
-      "name": "Raffy Tulfo",
-      "vote": "guilty",
-      "photo": "img/raffy-tulfo.jpg"
-    },
-    {
-      "name": "Joel Villanueva",
-      "vote": "guilty",
-      "photo": "img/joel-villanueva.jpg"
-    },
-    {
-      "name": "Camille Villar",
-      "vote": "notGuilty",
-      "photo": "img/camille-villar.jpg"
-    },
-    {
-      "name": "Mark Villar",
-      "vote": "guilty",
-      "photo": "img/mark-villar.jpg"
-    },
-    {
-      "name": "Migz Zubiri",
-      "vote": "guilty",
-      "photo": "img/migz-zubiri.jpg"
-    },
-    {
-      "name": "Sherwin Gatchalian",
-      "vote": "guilty",
-      "photo": "img/sherwin-gatchalian.jpg"
-    }
-  ],
-  "onStand": "",
-  "nextUp": "",
-  "candidates": [],
-  "allVoted": true,
-  "lastChecked": "2026-12-17T17:15:54+08:00",
-  "source": {
-    "label": "Rappler vote tracker",
-    "url": "https://www.rappler.com/philippines/how-senator-judges-voted-sara-duterte-impeachment-trial/"
+  {
+   "name": "Alan Peter Cayetano",
+   "vote": "abstain",
+   "photo": "img/alan-peter-cayetano.jpg"
+  },
+  {
+   "name": "Pia Cayetano",
+   "vote": "guilty",
+   "photo": "img/pia-cayetano.jpg"
+  },
+  {
+   "name": "JV Ejercito",
+   "vote": "guilty",
+   "photo": "img/jv-ejercito.jpg"
+  },
+  {
+   "name": "Chiz Escudero",
+   "vote": "guilty",
+   "photo": "img/chiz-escudero.jpg"
+  },
+  {
+   "name": "Bong Go",
+   "vote": "notGuilty",
+   "photo": "img/bong-go.png"
+  },
+  {
+   "name": "Risa Hontiveros",
+   "vote": "guilty",
+   "photo": "img/risa-hontiveros.png"
+  },
+  {
+   "name": "Panfilo Lacson",
+   "vote": "guilty",
+   "photo": "img/panfilo-lacson.png"
+  },
+  {
+   "name": "Lito Lapid",
+   "vote": "guilty",
+   "photo": "img/lito-lapid.png"
+  },
+  {
+   "name": "Imee Marcos",
+   "vote": "notGuilty",
+   "photo": "img/imee-marcos.png"
+  },
+  {
+   "name": "Robin Padilla",
+   "vote": "notGuilty",
+   "photo": "img/robin-padilla.jpg"
+  },
+  {
+   "name": "Kiko Pangilinan",
+   "vote": "guilty",
+   "photo": "img/kiko-pangilinan.jpg"
+  },
+  {
+   "name": "Tito Sotto",
+   "vote": "guilty",
+   "photo": "img/tito-sotto.jpg"
+  },
+  {
+   "name": "Erwin Tulfo",
+   "vote": "guilty",
+   "photo": "img/erwin-tulfo.jpg"
+  },
+  {
+   "name": "Raffy Tulfo",
+   "vote": "guilty",
+   "photo": "img/raffy-tulfo.jpg"
+  },
+  {
+   "name": "Joel Villanueva",
+   "vote": "guilty",
+   "photo": "img/joel-villanueva.jpg"
+  },
+  {
+   "name": "Camille Villar",
+   "vote": "notGuilty",
+   "photo": "img/camille-villar.jpg"
+  },
+  {
+   "name": "Mark Villar",
+   "vote": "guilty",
+   "photo": "img/mark-villar.jpg"
+  },
+  {
+   "name": "Migz Zubiri",
+   "vote": "guilty",
+   "photo": "img/migz-zubiri.jpg"
+  },
+  {
+   "name": "Sherwin Gatchalian",
+   "vote": "guilty",
+   "photo": "img/sherwin-gatchalian.jpg"
   }
+ ],
+ "lastChecked": "2026-12-17T17:15:54+08:00",
+ "source": {
+  "label": "Rappler's tracker",
+  "url": "https://www.rappler.com/philippines/how-senator-judges-voted-sara-duterte-impeachment-trial/"
+ }
 }

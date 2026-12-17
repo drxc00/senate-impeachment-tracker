@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:29:34+08:00",
+ "updated": "2026-12-17T19:32:05+08:00",
  "senators": {
   "Bam Aquino": {
    "tldr": "He voted guilty on Article 2 because the Vice President and her husband did not declare all assets in their SALN, with multi-million-peso discrepancies over three years.",
@@ -40,6 +40,20 @@
    "tldr": "She cited Duterte’s admission that her SALN declarations did not match reality, forensic findings of undeclared assets/income, and bank records showing cash exceeded declared SALN amounts for four years.",
    "video": "https://www.youtube.com/watch?v=NhuAOAfXAHA",
    "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Panfilo Lacson": {
+   "tldr": "Lacson voted guilty, citing unexplained wealth: ₱41 million withdrawn from her spouse's bank accounts that he said was not reflected in records, unexplained inward remittances, and her admitted false SALN declaration about a condominium unit and parking slot.",
+   "video": "https://www.youtube.com/watch?v=2zKDJlGdnQw",
+   "channel": "ABS-CBN News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Lito Lapid": {
+   "tldr": "Lapid voted guilty, citing the threats against the President and Speaker (which he said the NBI confirmed were real), the ₱125 million in confidential funds spent in 11 days, and unexplained wealth. He said his vote came from study and conscience, not politics.",
+   "video": "https://www.youtube.com/watch?v=WB8z-9K5YS0",
+   "channel": "ABS-CBN News",
    "videoVote": "Guilty",
    "check": "match"
   },
@@ -97,6 +111,13 @@
    "video": "https://www.youtube.com/watch?v=rwRLz3gcs3s",
    "channel": "Rappler",
    "videoVote": "Not guilty",
+   "check": "match"
+  },
+  "Mark Villar": {
+   "tldr": "Villar voted guilty without giving an explanation on the floor.",
+   "video": "https://www.youtube.com/watch?v=elBvi6NirTg",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
    "check": "match"
   },
   "Migz Zubiri": {

@@ -1,23 +1,20 @@
 # Senate Impeachment Tracker
 
-A lightweight static page that tracks the Philippine Senate's impeachment trial vote: the running answer and tally, per-senator votes, and short TL;DRs built from each senator's own explanation video.
+Static page for the final result of the Philippine Senate impeachment trial: conviction on Article II, 15 guilty, 4 not guilty, 1 abstain (14 needed), per-senator votes, and short TL;DRs from each senator's explanation video.
 
-**Live site:** https://senate.drxco.dev
-
-> For fun. Not news. Check the source link on the page for the real thing.
+**Site:** https://senate.drxco.dev
 
 ## What's in this repo
 
 | Path | What it is |
 |---|---|
-| `index.html` | Single-page site with inline CSS and JavaScript; no frameworks or external libraries |
-| `data.json` | Current answer, tally, per-senator votes, status, and source |
-| `live.json` | Latest "who has the floor" note from the livestream (optional) |
-| `tldr.json` | Per-senator TL;DRs, videos, and vote-check results |
+| `index.html` | Final static result page with inline CSS and JavaScript; no frameworks or external libraries |
+| `data.json` | Final result, judgment, vote counts, per-senator votes, and source |
+| `tldr.json` | Per-senator TL;DRs and explanation videos |
 | `img/` | Senator photos from Wikimedia Commons (see credits) |
-| `scripts/updater.py` | Reads the public Rappler vote tracker and updates `data.json` |
-| `scripts/tldr.py` | Finds explanation videos, reads their captions, and asks an LLM for neutral summaries |
-| `scripts/live_watch.py` | Transcribes the Senate livestream locally and asks an LLM who has the floor |
+| `scripts/updater.py` | Original live tracker poller, kept for reference (not used by the final page) |
+| `scripts/tldr.py` | Finds explanation videos, reads their transcripts, and asks an LLM for neutral summaries |
+| `scripts/live_watch.py` | Original live floor watcher, kept for reference (not used by the final page) |
 | `scripts/photo-credits.json` | Photo sources and license notes |
 
 ## Run the page locally
@@ -27,7 +24,7 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-The page reads `data.json` on load and refreshes it automatically, so updating `data.json` is enough to update the page.
+The page reads `data.json` and `tldr.json` once on load.
 
 ## Updating the vote tracker
 
@@ -44,7 +41,7 @@ All scripts default to the repository root as the site folder. Override with env
 
 | Variable | Used by | Default | Purpose |
 |---|---|---|---|
-| `SITE_DIR` | all scripts | repo root | Folder containing `data.json`, `tldr.json`, `live.json`, and `img/` |
+| `SITE_DIR` | all scripts | repo root | Folder containing `data.json`, `tldr.json`, and `img/` |
 | `INTERVAL` | `updater.py` | `30` | Seconds between tracker checks |
 | `YTDLP` | `tldr.py`, `live_watch.py` | `yt-dlp` | Path to the yt-dlp executable |
 | `FFMPEG` | `live_watch.py` | `ffmpeg` | Path to the ffmpeg executable |
@@ -79,8 +76,8 @@ Every 30 seconds it grabs the last few seconds of the Senate's official livestre
 
 ## Notes and limitations
 
-- Vote counts come from the Rappler tracker; `data.json` includes `lastChecked` and the source link.
-- TL;DRs are AI summaries of auto-generated captions and can miss nuance. Each entry links to the senator's video.
-- The floor watcher is a best guess from audio and roll-call order, not face identification.
+- `data.json` is the final December 17, 2026 snapshot; `lastChecked` records the tracker's final check and the source link is included.
+- TL;DRs are automatic summaries of video transcripts and can miss nuance. Each entry links to the senator's video.
+- The live tracker scripts under `scripts/` are retained for reference; the published page is static and does not poll or refresh.
 - Photos come from Wikimedia Commons. See `scripts/photo-credits.json`; check each file's license before reusing it.
 - Model names, endpoints, and API keys are configured through environment variables and are not stored in this repository.
