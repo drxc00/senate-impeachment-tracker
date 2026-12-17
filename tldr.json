@@ -1,0 +1,110 @@
+{
+ "updated": "2026-12-17T17:18:26+08:00",
+ "senators": {
+  "Bam Aquino": {
+   "tldr": "He voted guilty on Article 2 because the Vice President and her husband did not declare all assets in their SALN, with multi-million-peso discrepancies over three years.",
+   "video": "https://www.youtube.com/watch?v=XgYHjrGt_vA",
+   "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Pia Cayetano": {
+   "tldr": "She voted guilty on Article 2 based on evidence of a culpable violation of the VP’s constitutional duty, including unexplained SALN and bank-record discrepancies, while rejecting prosecution assumptions and questionable computations.",
+   "video": "https://www.youtube.com/watch?v=af4TOZhyvqo",
+   "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "JV Ejercito": {
+   "tldr": "He cited Duterte’s sworn declarations, documentary and government records, and testimony under oath, saying these showed she violated the Constitution and betrayed public trust.",
+   "video": "https://www.youtube.com/watch?v=MI8VeSw13K8",
+   "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Chiz Escudero": {
+   "tldr": "He found insufficient explanations for substantial SALN discrepancies in 2022–2025, constituting inexcusable neglect and betrayal of public trust; therefore he voted guilty under Article II for failure to truthfully disclose assets.",
+   "video": "https://www.youtube.com/watch?v=6cQkVZDayBI",
+   "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Bong Go": {
+   "tldr": "He said the evidence was insufficient to establish culpable violation or betrayal of public trust, bad faith was not proven, and discrepancies were explained, so the heavy penalty was not justified.",
+   "video": "https://www.youtube.com/watch?v=Da5h_SbMZWw",
+   "channel": "GMA News",
+   "videoVote": "Not guilty",
+   "check": "match"
+  },
+  "Risa Hontiveros": {
+   "tldr": "She cited Duterte’s admission that her SALN declarations did not match reality, forensic findings of undeclared assets/income, and bank records showing cash exceeded declared SALN amounts for four years.",
+   "video": "https://www.youtube.com/watch?v=NhuAOAfXAHA",
+   "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Imee Marcos": {
+   "tldr": "She cited an admission about checks received near impeachment voting, doubts about process integrity, constitutional/jurisdictional issues, and insufficient evidence of impeachable offenses.",
+   "video": "https://www.youtube.com/watch?v=Q2AA1DxYNm4",
+   "channel": "GMA News",
+   "videoVote": "Not guilty",
+   "check": "match"
+  },
+  "Robin Padilla": {
+   "tldr": "He cited lack of due process, failure to prove unexplained wealth, non-impeachable errors, no conflict of interest, and political persecution.",
+   "video": "https://www.youtube.com/watch?v=nGHJgzOyqIc",
+   "channel": "Rappler",
+   "videoVote": "Not guilty",
+   "check": "match"
+  },
+  "Kiko Pangilinan": {
+   "tldr": "Constitution and betrayal of public trust.He cited repeated SALN discrepancies and nondisclosure, unexplained wealth inconsistent with lawful income, and business interests/conflict of interest, concluding these amount to culpable violation of the",
+   "video": "https://www.youtube.com/watch?v=ofQkDPDySrg",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Tito Sotto": {
+   "tldr": "He cited glaring discrepancies between her SALNs and BIR, AMLC, SEC, and bank records, and said the defense failed to provide sufficient corroborating evidence; mere denial was insufficient against documentary proof.",
+   "video": "https://www.youtube.com/watch?v=XyvXEdiKesM",
+   "channel": "GMA News",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Erwin Tulfo": {
+   "tldr": "The senator cited the constitutional ban on officials having business or financial interests in government contracts, saying the VP admitted income sources and had financial interests in a company with government contracts, violating public trust.",
+   "video": "https://www.youtube.com/watch?v=_SUbikiFMMo",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Raffy Tulfo": {
+   "tldr": "He cited evidence of unexplained wealth, failure to divest business interests, and failure to disclose assets, liabilities, and net worth; the defense did not rebut this, supporting culpable violation and betrayal of public trust.",
+   "video": "https://www.youtube.com/watch?v=IkHYhkmf2q0",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Joel Villanueva": {
+   "tldr": "Villanueva cited failure to declare the spouse’s assets in the SALN, the constitutional ban on business participation while serving as vice president, and unexplained P568 million in company funds despite the duty to explain.",
+   "video": "https://www.youtube.com/watch?v=JfmtO6S5p_8",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Camille Villar": {
+   "tldr": "She said evidence was insufficient, since suspicion, outrage, inferences, and assumptions are not proof. She cited the Vice President’s electoral mandate and her duty to judge by the Constitution, law, rules, and evidence.",
+   "video": "https://www.youtube.com/watch?v=rwRLz3gcs3s",
+   "channel": "Rappler",
+   "videoVote": "Not guilty",
+   "check": "match"
+  },
+  "Migz Zubiri": {
+   "tldr": "He cited unexplained wealth and SALN–BIR discrepancies, unanswered questions on Gencore holdings/contracts, and unexplained 88 Foods funds from abroad posing national-security concerns.",
+   "video": "https://www.youtube.com/watch?v=AH-Im4f34Ek",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
+   "check": "match"
+  }
+ }
+}
