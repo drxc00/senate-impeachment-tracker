@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:18:26+08:00",
+ "updated": "2026-12-17T17:29:34+08:00",
  "senators": {
   "Bam Aquino": {
    "tldr": "He voted guilty on Article 2 because the Vice President and her husband did not declare all assets in their SALN, with multi-million-peso discrepancies over three years.",
@@ -102,6 +102,13 @@
   "Migz Zubiri": {
    "tldr": "He cited unexplained wealth and SALN–BIR discrepancies, unanswered questions on Gencore holdings/contracts, and unexplained 88 Foods funds from abroad posing national-security concerns.",
    "video": "https://www.youtube.com/watch?v=AH-Im4f34Ek",
+   "channel": "Rappler",
+   "videoVote": "Guilty",
+   "check": "match"
+  },
+  "Sherwin Gatchalian": {
+   "tldr": "Gatchalian said Duterte underdeclared financial assets in her SALN for four consecutive years and remained a board member of a private corporation while in office, violating the Constitution and betraying public trust.",
+   "video": "https://www.youtube.com/watch?v=7cXYIoTZJO4",
    "channel": "Rappler",
    "videoVote": "Guilty",
    "check": "match"
